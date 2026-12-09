@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cẩm nang học kỳ</title>
+<meta name="claude:search" content="Cẩm nang chuẩn bị học kỳ cho ba môn SBA301, SWD392 và EXE101 tại Đại học FPT Đà Nẵng. Có thời khóa biểu, tổng hợp kiến thức từng môn, code mẫu Spring Boot và React, thư viện link tài liệu, video, công cụ và đề luyện thi có bộ lọc, flashcard tự kiểm tra và checklist. Giống một study hub hay sổ tay ôn tập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sổ tay ôn tập của một senior — thẳng, nhiều thông tin, ít màu
+   IDEA: tờ thời khóa biểu FAP được đánh dấu bút đỏ thành kế hoạch học + một thư viện tài liệu
+   PICTURE: lưới tuần 11–17/01 vẽ lại, mỗi môn một màu, kèm đồng hồ đếm ngược
+   COLOUR and TYPE: trắng, mực #121212, đỏ #e3120b, slate #2e6f8e, nâu #6b4e16, panel #e3ecf0; Source Serif 4 + Inter
+   LAYOUT: tab đỏ góc trái, tiêu đề rộng, lưới tuần; rồi các chương môn học, thư viện có bộ lọc, flashcard, checklist */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#555,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb3d3);--ex:light-dark(#6b4e16,#d9b26a);--pn:light-dark(#e3ecf0,#18252c);--ln:light-dark(#cfd8dc,#2a3a43);--code:light-dark(#f4f7f8,#0b1215);--on:light-dark(#fff,#10191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;margin-top:1.5em}
+p{max-width:72ch}.mut{color:var(--mut)}.sm{font-size:14px}
+a{color:var(--sl)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--ln)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13.5px;padding:6px 12px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.lede{font-size:18px;color:var(--mut);max-width:62ch;margin:0}
+.count{text-align:right;border-left:2px solid var(--red);padding-left:18px}
+.count b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--red)}
+.count span{font-size:14px;color:var(--mut);white-space:nowrap}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.count{text-align:left}}
+.week{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));border:1px solid var(--ln);margin-top:26px;font-size:13.5px}
+.week>div{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:8px;min-height:74px}
+.week .h{min-height:auto;font-weight:600;background:var(--pn);text-align:center}
+.week .s{display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--mut)}
+.c{border-radius:4px;padding:6px 8px;height:100%;color:var(--on);line-height:1.3;text-decoration:none;display:block}
+.c b{display:block;font-size:14px}.c span{opacity:.92;font-size:13px;white-space:nowrap}
+.c.sba{background:var(--sl)}.c.swd{background:var(--red);color:#fff}.c.exe{background:var(--ex)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.sum a{display:block;padding:14px 16px 6px 0;color:inherit;text-decoration:none;border-right:1px solid var(--ln);margin-right:16px}
+.sum a:last-child{border:0}
+.sum .k{font-family:"Source Serif 4",serif;font-size:26px;font-weight:700}
+.sum .d{color:var(--mut);font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media(max-width:760px){.week{grid-template-columns:40px repeat(7,minmax(0,1fr));font-size:12px}.c b{font-size:11.5px}.c span{display:none}.week>div{padding:3px}.c{padding:5px 3px}.sum{grid-template-columns:1fr}.sum a{border-right:0;border-bottom:1px solid var(--ln);margin:0}}
+</style>
+<header class="band top"><div class="wrap">
+  <span class="tab">Học kỳ Spring 2027 · FPT University Đà Nẵng</span>
+  <div class="hero">
+    <div>
+      <h1>Ba môn, một mạch: viết Spring Boot, thiết kế kiến trúc, và bán được sản phẩm</h1>
+      <p class="lede">SBA301 dạy code fullstack Java + React, SWD392 dạy thiết kế hệ thống trước khi code, EXE101 bắt chứng minh có người trả tiền. Trang này gom kiến thức, link tài liệu, video, công cụ và nguồn luyện thi cho cả ba môn.</p>
+    </div>
+    <div class="count" aria-live="polite"><b id="days">–</b><span>ngày đến buổi học đầu tiên<br>Thứ 2, 11/01/2027 · 07:00</span></div>
+  </div>
+  <div class="week" aria-label="Thời khóa biểu tuần 11/01 – 17/01">
+    <div class="h">Slot</div><div class="h">T2 11/01</div><div class="h">T3 12/01</div><div class="h">T4 13/01</div><div class="h">T5 14/01</div><div class="h">T6 15/01</div><div class="h">T7 16/01</div><div class="h">CN 17/01</div>
+    <div class="s">1</div><div><a class="c sba" href="#sba"><b>SBA301</b><span>07:00–09:15 · Gamma 409</span></a></div><div></div><div><a class="c sba" href="#sba"><b>SBA301</b><span>07:00–09:15 · Gamma 409</span></a></div><div></div><div></div><div></div><div></div>
+    <div class="s">2</div><div><a class="c sba" href="#sba"><b>SBA301</b><span>09:30–11:45 · Gamma 409</span></a></div><div></div><div><a class="c sba" href="#sba"><b>SBA301</b><span>09:30–11:45 · Gamma 409</span></a></div><div></div><div></div><div></div><div></div>
+    <div class="s">3</div><div></div><div><a class="c swd" href="#swd"><b>SWD392</b><span>12:30–14:45 · Gamma 209</span></a></div><div><a class="c exe" href="#exe"><b>EXE101</b><span>12:30–14:45 · Alpha 601</span></a></div><div></div><div></div><div></div><div></div>
+    <div class="s">4</div><div></div><div></div><div></div><div></div><div><a class="c swd" href="#swd"><b>SWD392</b><span>15:00–17:15 · Gamma 208</span></a></div><div></div><div></div>
+  </div>
+  <div class="sum">
+    <a href="#sba"><span class="dot" style="background:var(--sl)"></span><span class="k">SBA301</span><div class="d">Lớp SE20A10 · 4 slot/tuần · ~9 giờ</div></a>
+    <a href="#swd"><span class="dot" style="background:var(--red)"></span><span class="k">SWD392</span><div class="d">Lớp SE20A09 · 2 slot/tuần · ~4,5 giờ</div></a>
+    <a href="#exe"><span class="dot" style="background:var(--ex)"></span><span class="k">EXE101</span><div class="d">Lớp EXE101_3 · 1 slot/tuần · ~2,25 giờ</div></a>
+  </div>
+  <p class="sm mut">Thứ 5, Thứ 7, Chủ nhật trống lịch học — khối thời gian cho công việc và project nhóm.</p>
+</div></header>
+
+<style>
+.nav{display:flex;gap:4px;padding:8px max(5vw,16px);border-bottom:1px solid var(--ln);background:var(--bg);z-index:5}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:14.5px;padding:10px 12px;border-radius:4px}
+.nav a:hover{background:var(--pn)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+</style>
+<nav class="nav scroll"><a href="#sba">SBA301</a><a href="#swd">SWD392</a><a href="#exe">EXE101</a><a href="#thu-vien">Thư viện tài liệu</a><a href="#flashcard">Flashcard</a><a href="#lo-trinh">Lộ trình 4 tuần</a><a href="#checklist">Checklist</a></nav>
+
+<style>
+.sec{border-bottom:1px solid var(--ln)}
+.code{font-weight:600;font-size:14px;color:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--pn);padding:18px 20px;border-radius:4px}
+.panel h3{margin-top:0}
+ul.t{padding-left:1.1em;margin:.4em 0}ul.t li{margin:.3em 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:600;background:var(--pn)}
+.cb{position:relative;margin:12px 0}
+.cb pre{background:var(--code);border:1px solid var(--ln);border-left:3px solid var(--c);padding:14px 16px;margin:0;border-radius:4px;line-height:1.5}
+.cb button{position:absolute;top:6px;right:6px;font:500 13px Inter,sans-serif;padding:6px 10px;min-height:32px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.layers{display:grid;gap:6px;margin:14px 0}
+.layers div{padding:10px 14px;border-left:4px solid var(--c);background:var(--pn);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.layers span{color:var(--mut);font-size:14px}
+.tip{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:20px 0}
+details.cd{border-top:1px solid var(--ln)}
+details.cd summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px;list-style-position:outside}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
+.gl div{border-top:2px solid var(--c);padding:10px 2px 4px}
+.gl b{display:block}.gl span{font-size:14px;color:var(--mut)}
+.mini{font-size:14px;margin:10px 0}.mini a{margin-right:14px;white-space:nowrap}
+</style>
+
+<section id="sba" class="band sec" style="--c:var(--sl)"><div class="wrap">
+  <div class="code">SBA301 · Spring Boot Application (React + Spring Boot)</div>
+  <h2>Xây REST API bằng Spring Boot và nối với một SPA React</h2>
+  <div class="grid2">
+    <div>
+      <p>Môn "Java fullstack cho người đi làm": backend <b>Spring Boot 3 + Spring Data JPA + SQL Server</b>, frontend <b>React (Vite, Axios, React Router)</b>, cuối kỳ bảo mật bằng <b>Spring Security + JWT</b>. Repo công khai của các khóa trước cho thấy chuỗi 3 assignment: (1) tích hợp SPA React với Spring Boot — đề FUNewsManagementSystem, (2) REST API + JPA, (3) bảo mật REST service bằng JWT — đề FU Mini Hotel. Ngoài ra có 5 lab nhỏ từ React cơ bản đến fullstack.</p>
+      <p>Với mục tiêu OJT Java Developer ở FPT Software, đây là môn quan trọng nhất kỳ này: stack gần như trùng 1:1 với phỏng vấn intern Java.</p>
+      <h3>Kiến trúc chuẩn: 3 lớp + Repository</h3>
+      <div class="layers">
+        <div><b>React SPA</b><span>component, state, Axios, Router, guard theo role</span></div>
+        <div><b>Controller</b><span>@RestController, DTO, @Valid, HTTP status</span></div>
+        <div><b>Service</b><span>@Service, nghiệp vụ, @Transactional</span></div>
+        <div><b>Repository</b><span>JpaRepository&lt;Entity, ID&gt;, query method, @Query</span></div>
+        <div><b>SQL Server</b><span>bảng, khóa ngoại, script database.sql</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Lộ trình nội dung theo lab và assignment</h3>
+      <table class="stack"><thead><tr><th>Phần</th><th>Kiến thức cần nắm</th></tr></thead><tbody>
+        <tr><td>Lab 1 · React</td><td>Component, props, state, render danh sách, CSS</td></tr>
+        <tr><td>Lab 2 · Gọi API</td><td>fetch/Axios, loading/error, cache, async/await</td></tr>
+        <tr><td>Lab 3 · REST API</td><td>Thiết kế endpoint, versioning /api/v1, phân trang, test</td></tr>
+        <tr><td>Lab 4 · JPA</td><td>@OneToMany/@ManyToOne, LAZY/EAGER, cascade, SQL Server</td></tr>
+        <tr><td>Lab 5 · Fullstack</td><td>React + TypeScript + Axios gọi Spring Boot, CORS</td></tr>
+        <tr><td>Assignment 1</td><td>SPA quản trị (CRUD, tìm kiếm, phân quyền giao diện)</td></tr>
+        <tr><td>Assignment 2</td><td>Backend REST + JPA, đăng nhập session/BCrypt</td></tr>
+        <tr><td>Assignment 3</td><td>Spring Security 6 stateless + JWT, phân quyền theo role</td></tr>
+      </tbody></table>
+      <p class="sm mut">Tổng hợp từ repo bài tập SBA301 công khai (khóa SE19, SE20). Đề cụ thể có thể đổi theo kỳ — đối chiếu syllabus trên FLM.</p>
+    </div>
+  </div>
+
+  <h3>Khái niệm phải giải thích được khi vấn đáp</h3>
+  <div class="gl">
+    <div><b>IoC &amp; DI</b><span>Spring tạo và tiêm object; ưu tiên constructor injection, dễ test.</span></div>
+    <div><b>Bean scope</b><span>singleton (mặc định), prototype, request, session.</span></div>
+    <div><b>Auto-configuration</b><span>Starter + classpath quyết định cấu hình mặc định; ghi đè bằng properties.</span></div>
+    <div><b>Entity vs DTO</b><span>Không trả Entity ra API: tránh lộ dữ liệu, vòng lặp JSON, lazy exception.</span></div>
+    <div><b>LAZY / EAGER &amp; N+1</b><span>Mặc định @ManyToOne là EAGER; xử lý N+1 bằng JOIN FETCH hoặc @EntityGraph.</span></div>
+    <div><b>@Transactional</b><span>Đặt ở Service; rollback với RuntimeException; readOnly cho truy vấn.</span></div>
+    <div><b>REST &amp; HTTP status</b><span>200, 201 Created, 204, 400, 401 vs 403, 404, 409, 500.</span></div>
+    <div><b>CORS</b><span>Trình duyệt chặn khác origin; cấu hình allowedOrigins cho FE Vite.</span></div>
+    <div><b>Session vs JWT</b><span>Session lưu ở server + cookie; JWT tự chứa, stateless, cần hạn và refresh.</span></div>
+    <div><b>Cấu trúc JWT</b><span>header.payload.signature (Base64URL); payload không mã hóa, chỉ ký.</span></div>
+    <div><b>BCrypt</b><span>Hash một chiều có salt và cost; không bao giờ lưu mật khẩu thô.</span></div>
+    <div><b>React hooks</b><span>useState, useEffect (dependency array), useContext cho auth, custom hook.</span></div>
+  </div>
+
+  <details class="cd" open><summary>Code mẫu 1 — Entity, Repository, Service, Controller</summary>
+  <div class="cb"><button type="button">Copy</button><pre><code>@Entity
+@Table(name = "orchids")
+public class Orchid {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private Category category;
+}
+
+public interface OrchidRepository extends JpaRepository&lt;Orchid, Long&gt; {
+    Page&lt;Orchid&gt; findByNameContainingIgnoreCase(String keyword, Pageable pageable);
+
+    @Query("select o from Orchid o join fetch o.category where o.id = :id")
+    Optional&lt;Orchid&gt; findDetail(@Param("id") Long id);
+}
+
+@Service
+@RequiredArgsConstructor
+public class OrchidService {
+    private final OrchidRepository repo;
+
+    @Transactional(readOnly = true)
+    public Page&lt;OrchidResponse&gt; search(String q, Pageable p) {
+        return repo.findByNameContainingIgnoreCase(q, p).map(OrchidResponse::from);
+    }
+
+    @Transactional
+    public OrchidResponse create(OrchidRequest req) {
+        Orchid o = new Orchid();
+        o.setName(req.name());
+        return OrchidResponse.from(repo.save(o));
+    }
+}
+
+@RestController
+@RequestMapping("/api/v1/orchids")
+@RequiredArgsConstructor
+public class OrchidController {
+    private final OrchidService service;
+
+    @GetMapping
+    public Page&lt;OrchidResponse&gt; list(@RequestParam(defaultValue = "") String q,
+                                     @PageableDefault(size = 10) Pageable p) {
+        return service.search(q, p);
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;OrchidResponse&gt; create(@Valid @RequestBody OrchidRequest req) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
+    }
+}
+
+public record OrchidRequest(@NotBlank @Size(max = 100) String name) {}</code></pre></div></details>
+
+  <details class="cd"><summary>Code mẫu 2 — Xử lý lỗi thống nhất với @RestControllerAdvice</summary>
+  <div class="cb"><button type="button">Copy</button><pre><code>@RestControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(EntityNotFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; notFound(EntityNotFoundException ex) {
+        return ResponseEntity.status(404).body(new ApiError(404, ex.getMessage()));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ApiError&gt; invalid(MethodArgumentNotValidException ex) {
+        String msg = ex.getBindingResult().getFieldErrors().stream()
+            .map(e -&gt; e.getField() + ": " + e.getDefaultMessage())
+            .collect(Collectors.joining(", "));
+        return ResponseEntity.badRequest().body(new ApiError(400, msg));
+    }
+}
+
+public record ApiError(int status, String message) {}</code></pre></div></details>
+
+  <details class="cd"><summary>Code mẫu 3 — Spring Security stateless + JWT filter</summary>
+  <div class="cb"><button type="button">Copy</button><pre><code>@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+    private final JwtAuthFilter jwtFilter;
+
+    @Bean
+    SecurityFilterChain chain(HttpSecurity http) throws Exception {
+        return http
+            .csrf(c -&gt; c.disable())
+            .cors(Customizer.withDefaults())
+            .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(a -&gt; a
+                .requestMatchers("/api/v1/auth/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/orchids/**").permitAll()
+                .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                .anyRequest().authenticated())
+            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+            .build();
+    }
+
+    @Bean PasswordEncoder encoder() { return new BCryptPasswordEncoder(); }
+}
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthFilter extends OncePerRequestFilter {
+    private final JwtService jwt;
+    private final UserDetailsService users;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res,
+                                    FilterChain chain) throws ServletException, IOException {
+        String header = req.getHeader("Authorization");
+        if (header != null &amp;&amp; header.startsWith("Bearer ")) {
+            String token = header.substring(7);
+            String email = jwt.extractSubject(token);
+            if (email != null &amp;&amp; SecurityContextHolder.getContext().getAuthentication() == null) {
+                UserDetails u = users.loadUserByUsername(email);
+                if (jwt.isValid(token, u)) {
+                    var auth = new UsernamePasswordAuthenticationToken(u, null, u.getAuthorities());
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                }
+            }
+        }
+        chain.doFilter(req, res);
+    }
+}</code></pre></div></details>
+
+  <details class="cd"><summary>Code mẫu 4 — React + TypeScript: Axios client, tự gắn token, trang danh sách</summary>
+  <div class="cb"><button type="button">Copy</button><pre><code>// src/api/client.ts
+import axios from "axios";
+
+export const api = axios.create({ baseURL: "http://localhost:8080/api/v1" });
+
+api.interceptors.request.use((config) =&gt; {
+  const token = localStorage.getItem("token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+api.interceptors.response.use(
+  (res) =&gt; res,
+  (err) =&gt; {
+    if (err.response?.status === 401) window.location.href = "/login";
+    return Promise.reject(err);
+  }
+);
+
+// src/pages/OrchidList.tsx
+export default function OrchidList() {
+  const [items, setItems] = useState&lt;Orchid[]&gt;([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState&lt;string | null&gt;(null);
+
+  useEffect(() =&gt; {
+    api.get("/orchids", { params: { page: 0, size: 10 } })
+      .then((res) =&gt; setItems(res.data.content))
+      .catch(() =&gt; setError("Không tải được dữ liệu"))
+      .finally(() =&gt; setLoading(false));
+  }, []);
+
+  if (loading) return &lt;p&gt;Đang tải…&lt;/p&gt;;
+  if (error) return &lt;p role="alert"&gt;{error}&lt;/p&gt;;
+  return &lt;ul&gt;{items.map((o) =&gt; &lt;li key={o.id}&gt;{o.name}&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre></div></details>
+
+  <h3>Câu hỏi vấn đáp / phỏng vấn hay gặp</h3>
+  <ul class="t">
+    <li>Vì sao dùng constructor injection thay vì @Autowired trên field?</li>
+    <li>@Component, @Service, @Repository, @Controller khác nhau thế nào?</li>
+    <li>Khi nào gặp LazyInitializationException và cách xử lý?</li>
+    <li>PUT và PATCH khác nhau ra sao? Idempotent là gì?</li>
+    <li>401 Unauthorized và 403 Forbidden khác nhau thế nào?</li>
+    <li>JWT bị lộ thì làm gì? Vì sao cần access token ngắn hạn + refresh token?</li>
+    <li>useEffect chạy khi nào? Dependency array rỗng nghĩa là gì?</li>
+  </ul>
+  <p class="mini">Tài liệu của môn: <a href="#thu-vien" data-f="SBA301">mở thư viện đã lọc SBA301 →</a></p>
+  <div class="tip"><b>Lời khuyên thực chiến.</b> Tự gõ tay toàn bộ lab 1–3, chỉ dùng AI để review sau khi code đã chạy. Khi vấn đáp assignment, giảng viên hỏi "tại sao" (vì sao LAZY, vì sao stateless, vì sao DTO) chứ không hỏi code nằm ở đâu.</div>
+</div></section>
+
+<style>
+.pat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.pat div{border-top:3px solid var(--c);background:var(--pn);padding:12px 14px}
+.pat b{display:block;font-family:"Source Serif 4",serif;font-size:17px}
+.pat span{font-size:14px;color:var(--mut)}
+.fig{position:relative;min-height:300px;background:var(--pn);border-radius:4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.ster div{border:1px solid var(--ln);padding:12px;border-radius:4px}
+.ster b{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--red)}
+@media(max-width:860px){.ster{grid-template-columns:1fr 1fr}}@media(max-width:480px){.ster{grid-template-columns:1fr}}
+</style>
+<section id="swd" class="band sec" style="--c:var(--red)"><div class="wrap">
+  <div class="code">SWD392 · Software Architecture and Design</div>
+  <h2>Thiết kế hệ thống bằng UML trước khi viết dòng code đầu tiên</h2>
+  <div class="grid2">
+    <div>
+      <p>Môn bám theo giáo trình <b>Hassan Gomaa — Software Modeling and Design: UML, Use Cases, Patterns, and Software Architectures</b> (Cambridge, 2011) và phương pháp <b>COMET</b>: lặp, dẫn dắt bởi use case, hướng đối tượng, đi qua mô hình yêu cầu → phân tích → thiết kế. Slide môn có chương 12 "Overview of Software Architecture" gồm: kiến trúc dựa trên component, nhiều góc nhìn kiến trúc, các mẫu kiến trúc, tài liệu hóa mẫu, thiết kế interface và quy trình thiết kế kiến trúc.</p>
+      <p>Ý chính phải thuộc: kiến trúc phần mềm là <b>thiết kế mức cao</b> — chia hệ thống thành các subsystem, mỗi subsystem càng độc lập càng tốt. Kỳ học có <b>Progress Test</b> trắc nghiệm (đề PT các kỳ trước dạng 45 phút) và bài tập nhóm thiết kế.</p>
+    </div>
+    <div>
+      <div class="fig" id="views"><svg role="img" aria-label="Sơ đồ 4+1 góc nhìn kiến trúc xoay quanh use case"></svg></div>
+      <p class="sm mut">Mô hình 4+1 views: use case/scenario là sợi chỉ nối các góc nhìn logical, development, process, physical.</p>
+    </div>
+  </div>
+
+  <h3>Bản đồ giáo trình Gomaa — học theo thứ tự này</h3>
+  <table class="stack"><thead><tr><th>Phần</th><th>Chương</th><th>Trọng tâm cần nắm</th></tr></thead><tbody>
+    <tr><td>I. Tổng quan</td><td>1–5</td><td>Giới thiệu, ký hiệu UML, vòng đời phần mềm, khái niệm thiết kế và kiến trúc, tổng quan COMET</td></tr>
+    <tr><td>II. Mô hình hóa</td><td>6</td><td>Use case: actor, quan hệ include/extend, đặc tả (precondition, main/alternative sequence, postcondition)</td></tr>
+    <tr><td></td><td>7</td><td>Static modeling: class, association, multiplicity, aggregation/composition, generalization, context diagram</td></tr>
+    <tr><td></td><td>8</td><td>Object &amp; class structuring: boundary, entity, control, application logic</td></tr>
+    <tr><td></td><td>9</td><td>Dynamic interaction: sequence và communication diagram cho từng use case</td></tr>
+    <tr><td></td><td>10–11</td><td>Finite state machine, statechart; tương tác phụ thuộc trạng thái</td></tr>
+    <tr><td>III. Kiến trúc</td><td>12</td><td>Tổng quan kiến trúc, component, multiple views, architectural patterns, interface</td></tr>
+    <tr><td></td><td>13</td><td>Thiết kế subsystem: tiêu chí chia subsystem, coupling/cohesion</td></tr>
+    <tr><td></td><td>14</td><td>Kiến trúc hướng đối tượng: information hiding, interface, thiết kế class chi tiết</td></tr>
+    <tr><td></td><td>15</td><td>Client/Server: multi-tier, single/multiple server</td></tr>
+    <tr><td></td><td>16+</td><td>SOA (broker, discovery, transaction pattern), component-based phân tán, hệ thời gian thực, product line, thuộc tính chất lượng</td></tr>
+    <tr><td>IV. Case study</td><td>cuối sách</td><td>Các hệ thống mẫu hoàn chỉnh — đọc để biết trình bày một bộ thiết kế</td></tr>
+  </tbody></table>
+
+  <h3>Phân loại đối tượng theo COMET (stereotype)</h3>
+  <div class="ster">
+    <div><b>«boundary»</b><p class="sm">Giao tiếp với bên ngoài: user interaction, proxy, device I/O.</p></div>
+    <div><b>«entity»</b><p class="sm">Giữ dữ liệu lâu dài, thường ánh xạ bảng database.</p></div>
+    <div><b>«control»</b><p class="sm">Điều phối: coordinator, state-dependent control, timer.</p></div>
+    <div><b>«application logic»</b><p class="sm">Business logic, algorithm, service object.</p></div>
+  </div>
+
+  <h3>Các mẫu kiến trúc hay gặp trong đề</h3>
+  <div class="pat">
+    <div><b>Layered</b><span>Presentation → Business → Data. Đúng kiểu SBA301 đang code.</span></div>
+    <div><b>Client/Server · Multi-tier</b><span>Nhiều client, server cung cấp dịch vụ; biến thể 3-tier.</span></div>
+    <div><b>MVC</b><span>Tách Model, View, Controller; nền của Spring MVC.</span></div>
+    <div><b>Broker · Discovery (SOA)</b><span>Dịch vụ đăng ký với broker; client tìm dịch vụ qua broker.</span></div>
+    <div><b>Microservices</b><span>Mỗi service một database, triển khai độc lập, giao tiếp qua API/message.</span></div>
+    <div><b>Event-driven · Pub/Sub</b><span>Gửi sự kiện bất đồng bộ, giảm phụ thuộc giữa thành phần.</span></div>
+    <div><b>Pipe and Filter</b><span>Dữ liệu chảy qua chuỗi bộ lọc: xử lý ảnh, ETL, compiler.</span></div>
+    <div><b>Centralized vs Distributed control</b><span>Một bộ điều khiển trung tâm hay nhiều bộ cộng tác.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Thuộc tính chất lượng</h3>
+      <ul class="t">
+        <li><b>Maintainability · Modifiability</b> — coupling thấp, cohesion cao, information hiding.</li>
+        <li><b>Testability · Traceability</b> — truy vết từ use case đến class và test.</li>
+        <li><b>Scalability · Performance</b> — scale ngang, stateless, cache, xử lý song song.</li>
+        <li><b>Availability · Reliability</b> — dự phòng, health check, failover.</li>
+        <li><b>Security · Reusability · Interoperability</b>.</li>
+      </ul>
+      <p class="sm">Đề tự luận hay bắt chọn kiến trúc rồi <b>giải thích trade-off</b> theo các thuộc tính này.</p>
+    </div>
+    <div class="panel">
+      <h3>Nguyên lý thiết kế chi tiết</h3>
+      <ul class="t">
+        <li><b>SOLID</b>: Single responsibility, Open/closed, Liskov, Interface segregation, Dependency inversion.</li>
+        <li><b>GoF patterns</b> hay hỏi: Singleton, Factory Method, Abstract Factory, Builder, Adapter, Facade, Proxy, Observer, Strategy, State.</li>
+        <li><b>Provided vs required interface</b> của component; port và connector.</li>
+        <li><b>Quan hệ UML</b>: association, aggregation (rỗng), composition (đặc), generalization, dependency, realization.</li>
+        <li><b>include vs extend</b>: include luôn chạy; extend chạy có điều kiện tại extension point.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mini">Tài liệu của môn: <a href="#thu-vien" data-f="SWD392">mở thư viện đã lọc SWD392 →</a></p>
+  <div class="tip"><b>Lời khuyên thực chiến.</b> Kinh nghiệm BA là lợi thế lớn ở môn này. Lấy chính project SBA301 làm đề bài tài liệu thiết kế: use case → class → sequence → component → deployment. Bộ tài liệu thật còn đưa được vào portfolio.</div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:16px 0;border-top:2px solid var(--c)}
+.steps div{padding:12px 12px 12px 0;border-right:1px solid var(--ln);margin-right:12px}
+.steps div:last-child{border:0}
+.steps b{display:block;font-family:"Source Serif 4",serif;font-size:17px}
+.steps span{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--ln);margin:0}}
+.bmc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13.5px;margin:14px 0}
+.bmc div{background:var(--pn);padding:10px;border-top:3px solid var(--c)}
+.bmc b{display:block;font-size:14px}
+@media(max-width:700px){.bmc{grid-template-columns:1fr 1fr}.bmc div{grid-column:auto!important;grid-row:auto!important}}
+</style>
+<section id="exe" class="band sec" style="--c:var(--ex)"><div class="wrap">
+  <div class="code">EXE101 · Experiential Entrepreneurship 1 · 3 tín chỉ</div>
+  <h2>Khởi nghiệp trải nghiệm: từ ý tưởng đến profile công ty và bài pitch</h2>
+  <div class="grid2">
+    <div>
+      <p>Môn học nhóm kiểu "learning by doing": ngoài giờ lên lớp có khoảng <b>15 giờ tự học online</b> (video bài giảng + quiz) và seminar với khách mời. Năm chuẩn đầu ra trong syllabus:</p>
+      <div class="steps">
+        <div><b>LO1</b><span>Hiểu các vấn đề cơ bản của một startup</span></div>
+        <div><b>LO2</b><span>Lập đúng đội, làm việc nhóm hiệu quả</span></div>
+        <div><b>LO3</b><span>Khảo sát và nghiên cứu thị trường</span></div>
+        <div><b>LO4</b><span>Xây đúng sản phẩm và mô hình kinh doanh</span></div>
+        <div><b>LO5</b><span>Làm profile startup và trình bày thuyết phục</span></div>
+      </div>
+      <p>EXE101 nối sang EXE201, nơi nhóm phải ra sản phẩm và doanh thu thật. FPT còn cho dự án khởi nghiệp xuất sắc thay khóa luận và hỗ trợ tới 50 triệu đồng mỗi dự án — chọn ý tưởng ở EXE101 là chọn đường cho 1–2 năm.</p>
+    </div>
+    <div class="panel">
+      <h3>Bộ công cụ cần thành thạo</h3>
+      <ul class="t">
+        <li><b>Customer discovery</b>: phỏng vấn 20–30 khách hàng theo nguyên tắc The Mom Test — hỏi quá khứ, không hỏi "bạn có mua không".</li>
+        <li><b>Design Thinking</b>: Empathize → Define → Ideate → Prototype → Test.</li>
+        <li><b>Lean Startup</b>: Build → Measure → Learn, MVP, pivot.</li>
+        <li><b>Business Model Canvas</b> và <b>Lean Canvas</b>.</li>
+        <li><b>TAM–SAM–SOM</b>: ước lượng thị trường từ dưới lên, có nguồn số liệu.</li>
+        <li><b>Persona, Customer Journey, Value Proposition Canvas</b>.</li>
+        <li><b>Pitch deck</b> 10–12 slide: Vấn đề, Giải pháp, Thị trường, Sản phẩm, Doanh thu, Đối thủ, Traction, Đội, Tài chính, Lời kêu gọi.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Business Model Canvas — 9 ô</h3>
+  <div class="bmc">
+    <div style="grid-row:1/3"><b>Key Partners</b>Ai giúp mình làm được việc?</div>
+    <div><b>Key Activities</b>Việc cốt lõi phải làm tốt</div>
+    <div style="grid-row:1/3"><b>Value Proposition</b>Vì sao khách chọn mình?</div>
+    <div><b>Customer Relationships</b>Giữ khách thế nào?</div>
+    <div style="grid-row:1/3"><b>Customer Segments</b>Bán cho ai, cụ thể?</div>
+    <div><b>Key Resources</b>Tài sản bắt buộc phải có</div>
+    <div><b>Channels</b>Khách biết đến và mua qua đâu?</div>
+    <div style="grid-column:1/3"><b>Cost Structure</b>Chi phí lớn nhất</div>
+    <div style="grid-column:3/6"><b>Revenue Streams</b>Ai trả tiền, bao nhiêu, theo cách nào?</div>
+  </div>
+
+  <h3>Kế hoạch nhóm cả kỳ</h3>
+  <table class="stack"><thead><tr><th>Mục tiêu</th><th>Hành động</th><th>KPI</th><th>Deadline</th><th>Rủi ro</th></tr></thead><tbody>
+    <tr><td>Lập đội</td><td>4–6 người, đủ vai trò: tech, marketing, sales, tài chính</td><td>Có team charter, quy tắc họp</td><td>Tuần 1–2</td><td>Đội lệch kỹ năng, ai cũng là dev</td></tr>
+    <tr><td>Chốt ý tưởng có dữ liệu</td><td>Phỏng vấn khách, khảo sát Google Forms</td><td>≥ 20 phỏng vấn, ≥ 100 phản hồi khảo sát</td><td>Tuần 3–4</td><td>Chọn ý tưởng theo cảm tính</td></tr>
+    <tr><td>MVP rẻ nhất có thể</td><td>Landing page + form đăng ký, hoặc prototype Figma</td><td>≥ 50 lead, tỷ lệ chuyển đổi ≥ 10%</td><td>Giữa kỳ</td><td>Code quá sớm, tốn thời gian</td></tr>
+    <tr><td>Profile + pitch</td><td>BMC, pitch deck, video demo, báo cáo</td><td>Tập pitch ≥ 3 lần, có số liệu nguồn rõ ràng</td><td>Cuối kỳ</td><td>Số liệu thị trường không có nguồn</td></tr>
+  </tbody></table>
+  <p class="sm mut">Mốc tuần là đề xuất; lịch nộp chính thức theo giảng viên và syllabus.</p>
+  <p class="mini">Tài liệu của môn: <a href="#thu-vien" data-f="EXE101">mở thư viện đã lọc EXE101 →</a></p>
+  <div class="tip"><b>Lời khuyên thực chiến.</b> Nếu dùng sản phẩm đang làm ngoài trường làm đề tài, thống nhất với nhóm về quyền sở hữu và phần đóng góp ngay buổi đầu, có ghi lại bằng văn bản.</div>
+</div></section>
+
+<style>
+.lib{background:var(--pn)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:500 14px Inter,sans-serif;padding:9px 14px;min-height:44px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 240px;font:16px Inter,sans-serif;padding:10px 14px;min-height:44px;border:1px solid var(--ln);border-radius:22px;background:var(--bg);color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--ln);border-top:3px solid var(--k);padding:14px 16px;border-radius:4px;display:flex;flex-direction:column;gap:6px}
+.card a{font-weight:600;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3}
+.card a:hover{text-decoration:underline}
+.card .m{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.card .m span{background:var(--pn);padding:2px 8px;border-radius:10px;white-space:nowrap}
+.card p{margin:0;font-size:14px;color:var(--mut)}
+.card .h{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+</style>
+<section id="thu-vien" class="band sec lib"><div class="wrap">
+  <h2>Thư viện tài liệu, video, công cụ và luyện thi</h2>
+  <p class="mut">Mỗi link mở sang trang gốc. Tài liệu từ Scribd, Knowt là do sinh viên các khóa trước chia sẻ — dùng để ôn và luyện, đối chiếu lại với slide chính thức trên FLM.</p>
+  <div class="filters" role="group" aria-label="Lọc theo môn" id="fs"></div>
+  <div class="filters" role="group" aria-label="Lọc theo loại" id="ft"></div>
+  <div class="filters"><input class="search" id="q" type="search" placeholder="Tìm: JWT, UML, pitch, IntelliJ…" aria-label="Tìm tài liệu"></div>
+  <p class="sm mut" id="cnt"></p>
+  <div class="res" id="res"></div>
+</div></section>
+
+<style>
+.fc{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}
+.fq{border:1px solid var(--ln);border-left:4px solid var(--k);border-radius:4px;padding:14px 16px;background:var(--bg);text-align:left;font:16px/1.45 Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:120px}
+.fq .s{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+.fq .a{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln);color:var(--ink);font-size:15px}
+.fq[aria-expanded=true] .a{display:block}
+.fq[aria-expanded=true] .hint{display:none}
+.hint{font-size:13px;color:var(--mut);display:block;margin-top:8px}
+</style>
+<section id="flashcard" class="band sec"><div class="wrap">
+  <h2>Flashcard tự kiểm tra</h2>
+  <p class="mut">Đọc câu hỏi, tự trả lời thành tiếng, rồi bấm để xem đáp án. Lọc theo môn bằng các nút ở thư viện phía trên.</p>
+  <div class="fc" id="fc"></div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plan div{border-top:3px solid var(--red);padding-top:10px}
+.plan b{font-family:"Source Serif 4",serif;font-size:18px;display:block}
+@media(max-width:860px){.plan{grid-template-columns:1fr 1fr}}@media(max-width:520px){.plan{grid-template-columns:1fr}}
+</style>
+<section id="lo-trinh" class="band sec"><div class="wrap">
+  <h2>Lộ trình 4 tuần trước khi vào học (09/12 → 10/01)</h2>
+  <div class="plan">
+    <div><b>Tuần 1 · Java &amp; Spring nền</b><ul class="t sm"><li>Ôn OOP, Collection, Stream, Optional, record</li><li>Spring IoC/DI, Bean, annotation</li><li>Xem video Spring Boot 3 của Dan Vega (freeCodeCamp)</li><li>Tạo project trên start.spring.io, chạy REST "hello"</li></ul></div>
+    <div><b>Tuần 2 · JPA + SQL Server</b><ul class="t sm"><li>Cài SQL Server Developer + SSMS</li><li>Guide "Accessing Data with JPA"</li><li>CRUD 2 bảng quan hệ 1-n, paging, validation</li><li>Exception handler, test bằng Postman</li></ul></div>
+    <div><b>Tuần 3 · React + nối API</b><ul class="t sm"><li>react.dev/learn phần Describing UI, Interactivity</li><li>Vite + TypeScript, React Router, Axios</li><li>Trang list/detail/form gọi API tuần 2</li><li>Xử lý CORS, trạng thái loading/error</li></ul></div>
+    <div><b>Tuần 4 · Security + UML + ý tưởng</b><ul class="t sm"><li>Login JWT + phân quyền ADMIN/USER</li><li>Đọc Gomaa chương 6–9, vẽ bằng PlantUML</li><li>Làm 211 flashcard SWD392 trên Knowt</li><li>Xem "How to Talk to Users", phỏng vấn thử 5 người</li></ul></div>
+  </div>
+  <p class="sm mut">Ước lượng 1–1,5 giờ/ngày, hợp lịch vừa học vừa đi làm.</p>
+</div></section>
+
+<style>
+.ck{list-style:none;padding:0;margin:0;columns:2 320px;column-gap:32px}
+.ck li{break-inside:avoid}
+.ck label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through}
+.bar{height:8px;background:var(--pn);margin:10px 0 20px;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+footer{padding:28px max(5vw,16px);font-size:13.5px;color:var(--mut);border-top:1px solid var(--ln)}
+</style>
+<section id="checklist" class="band"><div class="wrap">
+  <h2>Checklist sẵn sàng</h2>
+  <p id="prog" class="mut">0 việc đã xong</p>
+  <div class="bar"><i id="barf"></i></div>
+  <ul class="ck" id="ck"></ul>
+</div></section>
+
+<footer><div class="wrap">Thời khóa biểu lấy từ FAP tuần 11/01–17/01/2027. Nội dung SBA301 tổng hợp từ repo bài tập công khai của sinh viên FPT; SWD392 từ slide môn và giáo trình Gomaa; EXE101 từ syllabus môn. Cơ cấu điểm và lịch thi chính xác: xem syllabus trên <a href="https://flm.fpt.edu.vn">FLM</a> và lịch thi trên <a href="https://fap.fpt.edu.vn">FAP</a>. Dùng đề luyện của khóa trước để ôn, không dùng tài liệu bị cấm trong phòng thi.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KC={SBA301:'var(--sl)',SWD392:'var(--red)',EXE101:'var(--ex)','Chung':'var(--mut)'};
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const L=[
+// SBA301
+['SBA301','Tài liệu','Spring Boot Reference Documentation','https://docs.spring.io/spring-boot/','Tài liệu chính thức, tra cứu cấu hình, starter, properties.','EN'],
+['SBA301','Tài liệu','Spring Guides — các bài thực hành ngắn','https://spring.io/guides','Mỗi guide 15–30 phút, có code chạy được.','EN'],
+['SBA301','Tài liệu','Guide: Building a RESTful Web Service','https://spring.io/guides/gs/rest-service','Bài REST đầu tiên — nền cho Lab 3.','EN'],
+['SBA301','Tài liệu','Guide: Accessing Data with JPA','https://spring.io/guides/gs/accessing-data-jpa','Entity, Repository, query method — nền cho Lab 4.','EN'],
+['SBA301','Tài liệu','Guide: Securing a Web Application','https://spring.io/guides/gs/securing-web','Spring Security cơ bản trước khi lên JWT.','EN'],
+['SBA301','Tài liệu','Baeldung — Spring Boot tutorials','https://www.baeldung.com/spring-boot','Bài viết sâu về từng chủ đề: JPA, Security, testing.','EN'],
+['SBA301','Tài liệu','React — Learn (react.dev)','https://react.dev/learn','Tài liệu React chính thức, có bài tập tương tác.','EN'],
+['SBA301','Tài liệu','Vite — Getting Started','https://vite.dev/guide/','Tạo project React + TypeScript bằng Vite.','EN'],
+['SBA301','Tài liệu','Axios — Getting Started','https://axios-http.com/docs/intro','Instance, interceptor, xử lý lỗi.','EN'],
+['SBA301','Tài liệu','JWT Introduction','https://jwt.io/introduction','Cấu trúc header.payload.signature, debugger token.','EN'],
+['SBA301','Video','Spring Boot Tutorial — Full Course (Amigoscode)','https://www.freecodecamp.org/news/spring-boot-tutorial','Khoảng 2 giờ: API, JPA, Postman, đóng gói .jar.','EN'],
+['SBA301','Video','Learn App Development with Spring Boot 3 (Dan Vega)','https://www.freecodecamp.org/news/learn-app-development-with-spring-boot-3','Khoảng 3,5 giờ, dùng Spring Boot 3 + JDK 17+.','EN'],
+['SBA301','Video','Spring Boot & Spring Data JPA — Complete Course','https://www.freecodecamp.org/news/learn-spring-boot-and-spring-data-jpa','Quan hệ entity, cascade, transaction, locking.','EN'],
+['SBA301','Video','Shopping cart backend với Spring Boot + Spring Security','https://www.freecodecamp.org/news/build-a-shopping-cart-backend-with-spring-boot-and-spring-security/','Dự án trọn vẹn có xác thực JWT — sát Assignment 3.','EN'],
+['SBA301','Video','Spring Boot Full Stack with React.js (Amigoscode)','https://classcentral.com/classroom/youtube-spring-boot-tutorial-spring-boot-full-stack-with-react-js-full-course-2021-92915','Nối React với Spring Boot từ đầu.','EN'],
+['SBA301','Video','Tìm video tiếng Việt: Spring Boot REST API','https://www.youtube.com/results?search_query=spring+boot+rest+api+ti%E1%BA%BFng+vi%E1%BB%87t','Danh sách tìm kiếm YouTube, chọn kênh cập nhật Spring Boot 3.','VI'],
+['SBA301','Video','Tìm video: Spring Security 6 JWT','https://www.youtube.com/results?search_query=spring+security+6+jwt+spring+boot+3','Chọn video từ 2024 trở đi để khớp API mới.','EN'],
+['SBA301','Mã nguồn mẫu','SBA301 — 5 lab + Assignment 1 (Lâm Thoại Thanh)','https://github.com/thoaithanh-web/SBA','Đủ lab React, REST, JPA, fullstack — xem để biết phạm vi môn.','VI'],
+['SBA301','Mã nguồn mẫu','Assignment 1 — FUNewsManagement SPA (React 19 + Vite)','https://github.com/hoanghan-dev/FPTUNewManagement_A1','Tham khảo cấu trúc frontend.','VI'],
+['SBA301','Mã nguồn mẫu','Assignment 2 — Spring Boot 3.5 + JPA + SQL Server + React','https://github.com/luanlu-start/SBA301-Assignment02','Có giải thích luồng đăng nhập session.','VI'],
+['SBA301','Mã nguồn mẫu','Assignment 3 — FU Mini Hotel, Spring Security + JWT','https://github.com/datduck123/Assignment3','JWT stateless, BCrypt, React Router v6.','VI'],
+['SBA301','Mã nguồn mẫu','Assignment 3 — Securing REST services (3-layer)','https://github.com/PrimeAlex-Dev/Assignment-3','Sơ đồ kiến trúc và cấu hình Security.','VI'],
+['SBA301','Mã nguồn mẫu','Project SBA301 — TriVietTutor (Spring Boot 3, Java 21)','https://github.com/Tri-Viet-Tutor/triviettutor','Project nhóm quy mô lớn: lịch học, điểm danh, lương.','EN'],
+['SBA301','Luyện thi','Repo có hướng dẫn vấn đáp SBA301','https://github.com/luanlu-start/A2LuanLHCE191099-SBA','File INTERVIEW_GUIDE_SBA301.md — luyện trả lời vấn đáp.','VI'],
+['SBA301','Công cụ','Spring Initializr','https://start.spring.io','Tạo project: Web, Data JPA, Validation, Security, Lombok, MS SQL Driver.','EN'],
+['SBA301','Công cụ','IntelliJ IDEA (bản Ultimate miễn phí cho sinh viên)','https://www.jetbrains.com/community/education/#students','Đăng ký bằng email @fpt.edu.vn.','EN'],
+['SBA301','Công cụ','JDK 21 — Eclipse Temurin','https://adoptium.net/','JDK miễn phí, ổn định.','EN'],
+['SBA301','Công cụ','SQL Server 2022 Developer','https://www.microsoft.com/en-us/sql-server/sql-server-downloads','Bản Developer miễn phí đầy đủ tính năng.','EN'],
+['SBA301','Công cụ','SQL Server Management Studio (SSMS)','https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms','Quản lý database, chạy script.','EN'],
+['SBA301','Công cụ','Postman','https://www.postman.com/downloads/','Test API, lưu collection nộp kèm bài.','EN'],
+['SBA301','Công cụ','Node.js LTS','https://nodejs.org/en/download','Cần cho Vite/React.','EN'],
+// SWD392
+['SWD392','Tài liệu','Gomaa — Software Modeling and Design (Cambridge)','https://www.cambridge.org/core/books/software-modeling-and-design/DA17C2788FE8B1D60CFE0D9E3E2FF213','Giáo trình gốc của môn; mượn thư viện trường hoặc bản số của trường nếu có.','EN'],
+['SWD392','Tài liệu','Slide SWD392 — Ch12 Overview of Software Architecture','https://www.scribd.com/presentation/731713657/Ch12-Overview-of-Software-Architecture','Slide chương kiến trúc của môn.','EN'],
+['SWD392','Tài liệu','Software Architecture Design — bản tóm tắt 46 trang','https://www.scribd.com/document/782850776/summary-complete','Tóm tắt do sinh viên tổng hợp.','EN'],
+['SWD392','Tài liệu','Refactoring.Guru — Design Patterns','https://refactoring.guru/design-patterns','Giải thích GoF bằng hình, có code Java.','EN/VI'],
+['SWD392','Tài liệu','UML Diagrams reference','https://www.uml-diagrams.org','Tra cứu ký hiệu từng loại diagram.','EN'],
+['SWD392','Tài liệu','C4 model — mô tả kiến trúc theo tầng','https://c4model.com','Cách vẽ kiến trúc hiện đại, dùng tốt cho báo cáo nhóm.','EN'],
+['SWD392','Tài liệu','Azure Architecture Center — Architecture styles','https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/','So sánh N-tier, microservices, event-driven… và trade-off.','EN'],
+['SWD392','Tài liệu','Martin Fowler — Software Architecture Guide','https://martinfowler.com/architecture/','Bài viết nền tảng về kiến trúc.','EN'],
+['SWD392','Tài liệu','GMU SWE 621 — Software Design and Architecture','https://people.cs.gmu.edu/~tlatoza/teaching/swe621s25/home.html','Khóa học cùng trường với tác giả Gomaa, có lịch đọc.','EN'],
+['SWD392','Video','Tìm video: UML use case, class, sequence diagram','https://www.youtube.com/results?search_query=uml+use+case+class+sequence+diagram+tutorial','Học cách vẽ 3 diagram trọng tâm.','EN'],
+['SWD392','Video','Tìm video: Software architecture patterns','https://www.youtube.com/results?search_query=software+architecture+patterns+explained','Layered, microservices, event-driven, SOA.','EN'],
+['SWD392','Video','Tìm video tiếng Việt: SWD392 FPT','https://www.youtube.com/results?search_query=SWD392+FPT','Video ôn tập do sinh viên chia sẻ.','VI'],
+['SWD392','Luyện thi','Knowt — SWD392 FPT, 211 thẻ trắc nghiệm','https://knowt.com/flashcards/a2f7066a-e5d8-453f-a03d-2be283487228','Câu hỏi theo giáo trình Gomaa, có chế độ Practice Test.','EN'],
+['SWD392','Luyện thi','Knowt — SWD392 bộ thẻ thứ hai','https://knowt.com/flashcards/2332a470-168a-498a-955c-54ffbe3a50d5','Thêm câu hỏi về design method, structuring criteria, PIM.','EN'],
+['SWD392','Luyện thi','SWD392 Progress Test 3 (đề mẫu khóa trước)','https://www.scribd.com/document/799213752/SWD3','Định dạng 45 phút, điền đáp án vào cột ANS.','EN'],
+['SWD392','Công cụ','draw.io (diagrams.net)','https://app.diagrams.net','Vẽ UML miễn phí trên web, lưu vào Drive/GitHub.','EN'],
+['SWD392','Công cụ','PlantUML','https://plantuml.com','Vẽ UML bằng code — nhanh, quản lý bằng Git.','EN'],
+['SWD392','Công cụ','StarUML','https://staruml.io','Công cụ UML desktop phổ biến trong lớp.','EN'],
+['SWD392','Công cụ','Visual Paradigm Community Edition','https://www.visual-paradigm.com/download/community.jsp','UML đầy đủ, miễn phí cho học tập.','EN'],
+// EXE101
+['EXE101','Tài liệu','Syllabus EXE101 (bản chia sẻ)','https://www.scribd.com/document/706482981/GUIDELINES-START-UP-Ms-Tram','5 LO, 15 giờ tự học online, lịch theo tuần.','EN'],
+['EXE101','Tài liệu','Strategyzer — The Business Model Canvas','https://www.strategyzer.com/library/the-business-model-canvas','Nguồn gốc BMC, mẫu tải về.','EN'],
+['EXE101','Tài liệu','MISA AMIS — Mô hình Canvas là gì','https://amis.misa.vn/?p=21450','Giải thích BMC bằng tiếng Việt.','VI'],
+['EXE101','Tài liệu','Talking to Humans (sách PDF miễn phí)','https://www.talkingtohumans.com','Hướng dẫn phỏng vấn khách hàng thực tế, khoảng 80 trang.','EN'],
+['EXE101','Tài liệu','Y Combinator Startup Library','https://www.ycombinator.com/library','Bài viết và video về ý tưởng, MVP, pitch, KPI.','EN'],
+['EXE101','Tài liệu','FPT University hỗ trợ sinh viên khởi nghiệp','https://fpt.com/en/news/fpt-university-empowers-students-to-start-their-own-businesses-right-on-campus','Dự án tốt được thay khóa luận, hỗ trợ tới 50 triệu.','EN'],
+['EXE101','Video','YC Startup School — khóa miễn phí','https://www.startupschool.org/','Tự học khoảng 7 tuần, 1–2 giờ/tuần.','EN'],
+['EXE101','Video','How To Talk To Users — Startup School','https://www.youtube.com/results?search_query=How+To+Talk+To+Users+Startup+School','Video của YC partner về phỏng vấn khách hàng.','EN'],
+['EXE101','Video','How to Get and Evaluate Startup Ideas','https://www.youtube.com/results?search_query=How+to+Get+and+Evaluate+Startup+Ideas+Startup+School','Cách chọn ý tưởng đáng làm.','EN'],
+['EXE101','Video','Tìm video tiếng Việt: Business Model Canvas','https://www.youtube.com/results?search_query=business+model+canvas+ti%E1%BA%BFng+vi%E1%BB%87t','Ví dụ BMC cho startup Việt.','VI'],
+['EXE101','Video','Tìm video: EXE101 FPT','https://www.youtube.com/results?search_query=EXE101+FPT','Pitch và sản phẩm của các nhóm khóa trước.','VI'],
+['EXE101','Công cụ','Canva — mẫu Business Model Canvas','https://www.canva.com/vi_vn/bieu-do/business-model-canvas/','Vẽ BMC kéo thả, cả nhóm cùng sửa.','VI'],
+['EXE101','Công cụ','Canva — mẫu Lean Canvas','https://www.canva.com/vi_vn/bang-trang/mo-hinh-lean-canvas/','Lean Canvas cho giai đoạn ý tưởng.','VI'],
+['EXE101','Công cụ','Google Forms','https://forms.google.com','Khảo sát thị trường miễn phí.','VI'],
+['EXE101','Công cụ','Figma','https://www.figma.com','Prototype MVP không cần code.','EN'],
+// Chung
+['Chung','Công cụ','FLM — syllabus chính thức','https://flm.fpt.edu.vn','Tải syllabus, cơ cấu điểm, tài liệu môn.','VI'],
+['Chung','Công cụ','FAP — lịch học, lịch thi, điểm danh','https://fap.fpt.edu.vn','Kiểm tra lịch thi FE và điểm.','VI'],
+['Chung','Công cụ','GitHub Student Developer Pack','https://education.github.com/pack','Copilot, domain, credit cloud miễn phí cho sinh viên.','EN'],
+];
+const S=['Tất cả','SBA301','SWD392','EXE101','Chung'],T=['Tất cả','Tài liệu','Video','Luyện thi','Mã nguồn mẫu','Công cụ'];
+let fs='Tất cả',ft='Tất cả',q='';
+const mk=(el,arr,cur,fn)=>{el.innerHTML=arr.map(x=>`<button type="button" class="chip" aria-pressed="${x===cur}" data-v="${esc(x)}">${esc(x)}${x!=='Tất cả'?' · '+L.filter(r=>(el.id==='fs'?r[0]:r[1])===x).length:''}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}};
+const fsEl=document.getElementById('fs'),ftEl=document.getElementById('ft'),res=document.getElementById('res');
+const render=()=>{
+  mk(fsEl,S,fs,v=>{fs=v;render()});mk(ftEl,T,ft,v=>{ft=v;render()});
+  const ql=q.toLowerCase();
+  const r=L.filter(x=>(fs==='Tất cả'||x[0]===fs)&&(ft==='Tất cả'||x[1]===ft)&&(!ql||(x[2]+' '+x[4]).toLowerCase().includes(ql)));
+  document.getElementById('cnt').textContent=r.length+' / '+L.length+' mục';
+  res.innerHTML=r.length?r.map(x=>{let h='';try{h=new URL(x[3]).hostname.replace('www.','')}catch(e){}return `<div class="card" style="--k:${KC[x[0]]}"><a href="${esc(x[3])}" target="_blank" rel="noopener">${esc(x[2])}</a><div class="m"><span>${esc(x[0])}</span><span>${esc(x[1])}</span><span>${esc(x[5])}</span></div><p>${esc(x[4])}</p><div class="h">${esc(h)}</div></div>`}).join(''):'<div class="empty">Không có mục nào khớp. Thử bỏ bớt bộ lọc.</div>';
+  renderFC();
+};
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
+document.querySelectorAll('[data-f]').forEach(a=>a.addEventListener('click',()=>{fs=a.dataset.f;ft='Tất cả';render()}));
+
+const F=[
+['SBA301','Annotation nào gộp @Controller và @ResponseBody?','@RestController — mọi method trả về dữ liệu (JSON) thay vì tên view.'],
+['SBA301','Vì sao nên dùng constructor injection?','Field có thể final, dễ viết unit test, lộ rõ phụ thuộc, tránh NullPointerException.'],
+['SBA301','JpaRepository<Orchid, Long> cho sẵn những gì?','CRUD (save, findById, findAll, deleteById), phân trang và sắp xếp, query method theo tên.'],
+['SBA301','N+1 query là gì, xử lý thế nào?','Lấy 1 danh sách rồi mỗi phần tử bắn thêm 1 truy vấn quan hệ. Xử lý bằng JOIN FETCH, @EntityGraph hoặc DTO projection.'],
+['SBA301','Status nên trả khi tạo mới thành công?','201 Created, kèm body là tài nguyên vừa tạo (và header Location nếu cần).'],
+['SBA301','401 khác 403 thế nào?','401: chưa xác thực / token sai. 403: đã xác thực nhưng không đủ quyền.'],
+['SBA301','JWT gồm mấy phần?','3 phần Base64URL: header, payload (claims), signature. Payload chỉ được ký, không được mã hóa.'],
+['SBA301','Vì sao bật SessionCreationPolicy.STATELESS khi dùng JWT?','Server không lưu session; mỗi request tự mang token, dễ scale ngang.'],
+['SWD392','COMET là gì?','Collaborative Object Modeling and Architectural Design Method của Gomaa: lặp, dẫn dắt bởi use case, hướng đối tượng.'],
+['SWD392','include khác extend trong use case?','include: luôn được gọi, tách phần dùng chung. extend: chỉ chạy khi điều kiện thỏa tại extension point.'],
+['SWD392','Aggregation khác composition?','Composition: phần sống chết theo tổng thể (thoi đặc). Aggregation: phần tồn tại độc lập (thoi rỗng).'],
+['SWD392','4 loại đối tượng khi structuring theo COMET?','Boundary, Entity, Control, Application logic.'],
+['SWD392','Software architecture được gọi là gì khác?','High-level design — cấu trúc hệ thống thành các subsystem tương đối độc lập.'],
+['SWD392','Deployment view thể hiện gì?','Cấu hình vật lý: subsystem/component được phân bố lên node nào, kết nối mạng ra sao.'],
+['SWD392','Mẫu kiến trúc nào dùng broker để client tìm dịch vụ?','Broker pattern (và discovery) trong Service-Oriented Architecture.'],
+['SWD392','Low coupling, high cohesion nghĩa là gì?','Module ít phụ thuộc lẫn nhau; bên trong mỗi module các phần tử cùng phục vụ một mục đích.'],
+['EXE101','5 LO của EXE101?','Hiểu vấn đề startup; lập đội; khảo sát thị trường; xây sản phẩm và mô hình kinh doanh; làm profile và pitch.'],
+['EXE101','9 ô của Business Model Canvas?','Customer Segments, Value Propositions, Channels, Customer Relationships, Revenue Streams, Key Resources, Key Activities, Key Partners, Cost Structure.'],
+['EXE101','Lean Canvas thay 4 ô nào của BMC?','Thay Key Partners, Key Activities, Customer Relationships, Key Resources bằng Problem, Solution, Key Metrics, Unfair Advantage.'],
+['EXE101','Nguyên tắc The Mom Test khi phỏng vấn?','Hỏi về hành vi trong quá khứ và vấn đề của họ, không hỏi ý kiến về ý tưởng hay "bạn có mua không".'],
+['EXE101','TAM, SAM, SOM là gì?','Tổng thị trường; phần thị trường mình phục vụ được; phần thực tế có thể chiếm trong ngắn hạn.'],
+['EXE101','MVP là gì?','Phiên bản nhỏ nhất đủ để kiểm chứng giả định với khách thật, ví dụ landing page + form đặt trước.'],
+];
+const fc=document.getElementById('fc');
+function renderFC(){const r=F.filter(x=>fs==='Tất cả'||fs==='Chung'||x[0]===fs);fc.innerHTML=r.map(x=>`<button type="button" class="fq" aria-expanded="false" style="--k:${KC[x[0]]}"><span class="s">${esc(x[0])}</span>${esc(x[1])}<span class="hint">Bấm để xem đáp án</span><span class="a">${esc(x[2])}</span></button>`).join('')}
+fc.addEventListener('click',e=>{const b=e.target.closest('.fq');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')});
+render();
+
+const tasks=["Cài JDK 21, IntelliJ (đăng ký bản sinh viên), Maven","Cài SQL Server Developer + SSMS","Cài Node LTS, tạo project Vite + React + TS","Làm xong guide REST Service và Accessing Data with JPA","Tự gõ tay một CRUD Spring Boot có quan hệ 1-n","Viết GlobalExceptionHandler + validation","Làm login JWT + phân quyền ADMIN/USER","Đọc Gomaa chương 6–9","Vẽ 1 bộ use case → class → sequence bằng PlantUML","Làm hết 211 thẻ SWD392 trên Knowt","Học thuộc 8 mẫu kiến trúc + trade-off","Ôn SOLID và 10 GoF pattern hay hỏi","Xem How to Talk to Users, đọc Talking to Humans","Chọn 2 ý tưởng EXE101 và viết Lean Canvas","Phỏng vấn thử 5 khách hàng tiềm năng","Tải syllabus 3 môn trên FLM, ghi lại cơ cấu điểm"];
+const K='hk-fpt-ck-v2';let done={};
+try{done=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){done={}}
+const ul=document.getElementById('ck');
+ul.innerHTML=tasks.map((t,i)=>`<li><label><input type="checkbox" id="t${i}" ${done['t'+i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
+const upd=()=>{const n=tasks.filter((t,i)=>done['t'+i]).length;document.getElementById('prog').textContent=n+' / '+tasks.length+' việc đã xong';document.getElementById('barf').style.width=(n/tasks.length*100)+'%'};
+ul.addEventListener('change',e=>{done[e.target.id]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(err){}upd()});
+upd();
+
+const start=new Date(2027,0,11,7,0,0),now=new Date();
+const d=Math.ceil((start-now)/864e5);
+document.getElementById('days').textContent=d>0?d:'0';
+
+document.querySelectorAll('.cb button').forEach(b=>b.addEventListener('click',async()=>{
+  const txt=b.nextElementSibling.textContent;
+  try{await navigator.clipboard.writeText(txt);b.textContent='Đã copy'}catch(e){b.textContent='Chọn thủ công'}
+  setTimeout(()=>b.textContent='Copy',1600)}));
+
+const s=document.querySelector('#views svg');
+const views=[["Logical","class, package"],["Development","component, module"],["Process","thread, concurrency"],["Physical","deployment, node"]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const cx=W/2,cy=H/2,bw=Math.min(150,W*0.38),bh=52,dx=Math.min(W*0.29,200),dy=Math.min(H*0.32,100);
+  const pos=[[cx-dx,cy-dy],[cx+dx,cy-dy],[cx-dx,cy+dy],[cx+dx,cy+dy]];
+  const ink=getComputedStyle(document.body).color,red=getComputedStyle(document.documentElement).getPropertyValue('--red');
+  let h='';
+  pos.forEach(p=>{h+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="${ink}" stroke-opacity=".35" stroke-width="1.5"/>`});
+  pos.forEach((p,i)=>{h+=`<rect x="${p[0]-bw/2}" y="${p[1]-bh/2}" width="${bw}" height="${bh}" rx="4" fill="var(--bg)" stroke="${ink}" stroke-opacity=".5"/><text x="${p[0]}" y="${p[1]-4}" text-anchor="middle" font-family="Source Serif 4,serif" font-weight="700" font-size="${W>520?15:13}" fill="${ink}">${views[i][0]}</text>${W>520?`<text x="${p[0]}" y="${p[1]+15}" text-anchor="middle" font-size="12.5" fill="${ink}" fill-opacity=".7">${views[i][1]}</text>`:''}`});
+  h+=`<circle cx="${cx}" cy="${cy}" r="${Math.min(48,W*0.12)}" fill="${red}"/><text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#fff" font-weight="600" font-size="14">Use case</text><text x="${cx}" y="${cy+15}" text-anchor="middle" fill="#fff" font-size="12">(+1)</text>`;
+  s.innerHTML=h};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
